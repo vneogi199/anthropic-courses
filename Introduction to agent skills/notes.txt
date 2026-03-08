@@ -1,0 +1,27 @@
+A skill is a markdown file that teaches Claude to do something once and Claude applies that knowledge whenever it is relevant.
+
+Agent skills are set of instructions, scripts and resources that agents can use to do things accurately and efficiently.
+
+Skills are loaded on demand based on the request.
+
+Skills can be created in the following locations:
+- Personal skills: ~/.claude/skills
+- Project skills: .claude/skills within a project directory
+Example: ~/.claude/skills/pr-description/SKILL.md
+
+Skills contain the following sections:
+- frontmatter:
+  - name: required, the name of the skill
+  - description: required, a brief description of what the skill does; when should Claude use it?
+  - allowed-tools: optional, restricts which tools Claude can use when the skill is active
+  - model: optional, specifies which model to use for the skill
+- instructions: list of instructions that Claude should follow when using the skill, may include references, scripts and assets
+Frontmatter is always loaded into context, but instructions are only loaded when the skill is active.
+
+SKILL.md file should ideally be less than 500 lines.
+
+When to use CLAUDE.md vs Skills:
+For instructions that are relevant to all interactions, use CLAUDE.md. For instructions that are relevant only to specific tasks, use Skills.
+Example: If you want to have a project level standard, put that in CLAUDE.md. If you want to have specific instructions for writing PR descriptions, put that in a PR description skill.
+
+The easiest way to share skills is to commit them to a git repository.
